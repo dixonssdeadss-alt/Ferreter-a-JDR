@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Ferretería JDR, C.A. en Caracas. Herramientas, materiales y soluciones para tus proyectos. Consulta el horario y cómo llegar.">
+  <title>Ferretería JDR | Todo para tu proyecto en Caracas</title>
+  <style>
+    :root {
+      --paper: #f4f2eb;
+      --paper-deep: #e9e7dd;
+      --ink: #18332c;
+      --ink-soft: #385149;
+      --muted: #73817a;
+      --green: #1c493b;
+      --green-deep: #15392f;
+      --orange: #e97545;
+      --yellow: #f2c66d;
+      --white: #fffdf8;
+      --line: rgba(24, 51, 44, .14);
+      --shadow: 0 22px 60px rgba(32, 48, 40, .11);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header { position: relative; z-index: 3; }
+    .nav {
+      height: 88px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center; background: var(--green);
+      border-radius: 13px 13px 13px 4px; color: var(--yellow); transform: rotate(-3deg);
+    }
+    .brand-mark svg { transform: rotate(3deg); }
+    .brand-name { font-size: 17px; font-weight: 850; letter-spacing: -.055em; line-height: 1; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .19em; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { color: var(--ink-soft); font-size: 13px; font-weight: 650; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-call { display: inline-flex; align-items: center; gap: 9px; color: var(--ink) !important; }
+    .nav-call .phone-dot { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #e4e8dc; color: var(--green); }
+
+    .hero { padding: 66px 0 72px; display: grid; grid-template-columns: 1fr .94fr; gap: 62px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--orange); }
+    h1 { max-width: 590px; margin: 22px 0 20px; font-size: clamp(48px, 6.2vw, 76px); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    h1 em { color: var(--green); font-family: var(--serif); font-weight: 500; letter-spacing: -.07em; }
+    .hero-copy { max-width: 470px; margin: 0; color: #68756e; font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button { min-height: 51px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0 19px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--green); box-shadow: 0 9px 18px rgba(28,73,59,.15); }
+    .button-primary:hover { background: var(--green-deep); }
+    .button-plain { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+    .button-plain:hover { background: rgba(255,255,255,.55); }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 35px; color: var(--muted); font-size: 11px; }
+    .google-rating { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 750; }
+    .stars { color: #d89d38; letter-spacing: 1px; font-size: 13px; }
+    .note-divider { height: 18px; width: 1px; background: var(--line); }
+
+    .hero-art {
+      position: relative; min-height: 472px; overflow: hidden; border-radius: 18px 18px 18px 4px;
+      background: var(--green); box-shadow: var(--shadow); isolation: isolate;
+    }
+    .hero-art::before { content: ""; position: absolute; width: 370px; height: 370px; top: 53px; right: -75px; z-index: -1; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; }
+    .hero-art::after { content: ""; position: absolute; width: 270px; height: 270px; top: 103px; right: -25px; z-index: -1; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; }
+    .art-meta { position: absolute; top: 25px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.71); font-size: 9px; font-weight: 750; letter-spacing: .16em; }
+    .art-meta .live { display: inline-flex; align-items: center; gap: 8px; }
+    .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(242,198,109,.16); }
+    .art-sticker { position: absolute; top: 84px; left: 28px; width: 92px; height: 92px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 50%; background: var(--yellow); color: var(--green-deep); transform: rotate(-12deg); }
+    .art-sticker strong { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: -.09em; line-height: .9; }
+    .art-sticker span { margin-top: 5px; font-size: 7px; font-weight: 850; letter-spacing: .14em; }
+    .toolbox { position: absolute; width: min(91%, 460px); height: auto; left: 50%; top: 50%; transform: translate(-46%, -41%); }
+    .art-caption { position: absolute; bottom: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: end; color: white; }
+    .art-caption strong { display: block; font-size: 15px; letter-spacing: -.02em; }
+    .art-caption small { display: block; margin-top: 5px; color: rgba(255,255,255,.63); font-size: 10px; }
+    .art-caption .asterisk { color: var(--yellow); font-family: var(--serif); font-size: 38px; line-height: .8; }
+
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-item { min-height: 93px; display: flex; align-items: center; justify-content: center; gap: 13px; padding: 16px; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { width: 36px; height: 36px; display: grid; place-items: center; background: #e6e9df; color: var(--green); border-radius: 50%; flex: none; }
+    .trust-item strong { display: block; font-size: 12px; font-weight: 800; }
+    .trust-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+
+    .section { padding: 94px 0; }
+    .section-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 34px; }
+    .section-heading h2 { max-width: 480px; margin: 14px 0 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.04; letter-spacing: -.065em; }
+    .section-heading p { max-width: 335px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .category-card { min-height: 210px; position: relative; padding: 23px; background: var(--white); border: 1px solid rgba(24,51,44,.06); border-radius: 11px; transition: transform .22s, box-shadow .22s; }
+    .category-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(32,48,40,.08); }
+    .category-icon { width: 45px; height: 45px; display: grid; place-items: center; color: var(--green); background: #e9eee5; border-radius: 13px 13px 13px 4px; }
+    .category-card h3 { margin: 24px 0 8px; font-size: 16px; letter-spacing: -.03em; }
+    .category-card p { margin: 0; max-width: 200px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .category-card .arrow { position: absolute; right: 20px; top: 22px; color: #98a39b; font-size: 16px; }
+    .category-footnote { margin: 16px 0 0; color: var(--muted); font-size: 10px; }
+
+    .callout { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 39px 44px; color: white; background: var(--green); border-radius: 14px 14px 14px 4px; }
+    .callout::after { content: ""; position: absolute; width: 220px; height: 220px; right: 180px; top: -130px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; pointer-events: none; }
+    .callout .eyebrow { color: var(--yellow); }
+    .callout h2 { margin: 12px 0 7px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.055em; }
+    .callout p { margin: 0; color: rgba(255,255,255,.67); font-size: 12px; line-height: 1.6; }
+    .button-light { position: relative; z-index: 1; min-width: 185px; color: var(--green); background: var(--yellow); }
+    .button-light:hover { background: #f6d58e; }
+
+    .visit-section { padding: 94px 0 88px; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .visit-copy h2 { margin: 14px 0 14px; font-size: clamp(34px, 4vw, 48px); line-height: 1.04; letter-spacing: -.065em; }
+    .visit-copy > p { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .contact-card { margin-top: 27px; padding: 21px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .contact-row { display: grid; grid-template-columns: 38px 1fr; gap: 13px; align-items: start; }
+    .contact-row + .contact-row { margin-top: 19px; }
+    .contact-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--green); background: #e7ebe2; border-radius: 50%; }
+    .contact-label { margin: 2px 0 5px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-value { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; }
+    .contact-value a { text-decoration: none; }
+    .contact-value a:hover { color: var(--orange); }
+    .contact-sub { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+    .hours-panel { padding: 28px; background: #eeece3; border-radius: 12px; }
+    .hours-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 17px; border-bottom: 1px solid rgba(24,51,44,.12); }
+    .hours-head h3 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+    .hours-tag { padding: 7px 10px; color: var(--green); background: #dce7d9; border-radius: 20px; font-size: 9px; font-weight: 800; letter-spacing: .03em; }
+    .hours-list { list-style: none; margin: 8px 0 0; padding: 0; }
+    .hours-list li { display: flex; justify-content: space-between; gap: 15px; padding: 12px 0; color: var(--ink-soft); border-bottom: 1px solid rgba(24,51,44,.08); font-size: 11px; }
+    .hours-list li:last-child { border: 0; }
+    .hours-list li span:last-child { color: var(--ink); font-weight: 750; text-align: right; }
+    .hours-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .social-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 23px; color: var(--green); font-size: 12px; font-weight: 750; text-decoration: none; }
+    .social-link:hover { color: var(--orange); }
+
+    .footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-brand { color: var(--ink); font-size: 11px; font-weight: 800; }
+    .footer-note { color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 19px; }
+    .footer-links a { color: var(--muted); font-size: 10px; text-decoration: none; }
+    .footer-links a:hover { color: var(--orange); }
+
+    @media (max-width: 900px) {
+      .hero { gap: 30px; grid-template-columns: 1fr .9fr; }
+      .hero-art { min-height: 410px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .visit-grid { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .nav { height: 72px; }
+      .nav-links { gap: 15px; }
+      .nav-links > a:not(.nav-call) { display: none; }
+      .nav-call { font-size: 11px !important; }
+      .hero { padding: 47px 0 45px; display: flex; flex-direction: column; align-items: stretch; gap: 37px; }
+      h1 { max-width: 520px; font-size: clamp(47px, 13vw, 68px); }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 385px; }
+      .toolbox { width: 96%; transform: translate(-48%, -41%); }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { min-height: 70px; justify-content: flex-start; padding-left: 18%; }
+      .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
+      .section, .visit-section { padding: 68px 0; }
+      .section-heading { display: block; margin-bottom: 25px; }
+      .section-heading p { margin-top: 15px; }
+      .category-card { min-height: 195px; padding: 18px; }
+      .category-card h3 { margin-top: 20px; font-size: 14px; }
+      .category-card p { font-size: 10px; }
+      .callout { display: block; padding: 31px 24px; }
+      .callout .button { margin-top: 22px; }
+      .visit-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hours-panel { padding: 22px; }
+      .footer-inner { padding: 20px 0; flex-wrap: wrap; justify-content: space-between; }
+      .footer-note { order: 3; width: 100%; }
+      .footer-links { gap: 12px; }
+    }
+    @media (max-width: 390px) {
+      .nav-call .phone-text { display: none; }
+      .hero-actions .button { flex: 1 1 100%; }
+      .category-grid { gap: 9px; }
+      .category-card { min-height: 205px; }
+      .hours-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HardwareStore",
+    "name": "Ferretería JDR",
+    "legalName": "Hardware JDR, C.A.",
+    "telephone": "+58 414-2493273",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Caracas",
+      "addressRegion": "Miranda",
+      "addressCountry": "VE"
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"15:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"14:00"}
+    ],
+    "sameAs": ["https://www.instagram.com/ferreteriajdr/?hl=es-la"]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Ferretería JDR, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 17.8 15.8 8m-2.7-2.7a4.1 4.1 0 0 0 5.6 5.6L21 8.6l-3.6-3.6-2.3 2.3Zm-5.8 9.8 2.6 2.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5 20 6 18.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">JDR<small>FERRETERÍA</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#especialidades">Qué necesitas</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a class="nav-call" href="tel:+584142493273" aria-label="Llamar al 0414-2493273">
+          <span class="phone-dot" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 3.8h3l1.3 4.1-2 1.5a15 15 0 0 0 5.3 5.3l1.5-2 4.1 1.3v3c0 1.1-.9 2-2 2C10 19 5 14 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span><span class="phone-text">Llamar</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="inicio">
+      <div class="hero-content">
+        <div class="eyebrow">Ferretería en Caracas</div>
+        <h1>Todo para que tu proyecto <em>avance.</em></h1>
+        <p class="hero-copy">Herramientas, materiales y soluciones para reparaciones, mejoras y obra. Estamos en Caracas para ayudarte a encontrar lo que necesitas.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://maps.app.goo.gl/U5rnXe429r26bQcb6?g_st=aw" target="_blank" rel="noopener noreferrer">
+            Cómo llegar
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button button-plain" href="tel:+584142493273">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h3l1.3 4.1-2 1.5a15 15 0 0 0 5.3 5.3l1.5-2 4.1 1.3v3c0 1.1-.9 2-2 2C10 19 5 14 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            0414-2493273
+          </a>
+        </div>
+        <div class="hero-note">
+          <span class="google-rating"><span class="stars" aria-label="5 estrellas">★★★★★</span> 4,2 en Google</span>
+          <span class="note-divider" aria-hidden="true"></span>
+          <span>Más de 1.400 reseñas</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Ilustración de una caja de herramientas">
+        <div class="art-meta"><span class="live"><i></i> LISTOS PARA TU PRÓXIMO PROYECTO</span><span>JDR · 01</span></div>
+        <div class="art-sticker"><strong>JDR</strong><span>FERRETERÍA</span></div>
+        <svg class="toolbox" viewBox="0 0 520 430" role="img" aria-label="Caja de herramientas ilustrada">
+          <ellipse cx="280" cy="360" rx="168" ry="27" fill="#0d2e26" opacity=".38"/>
+          <circle cx="355" cy="183" r="147" fill="#285b49" opacity=".8"/>
+          <path d="M98 306 311 86" stroke="#f3e6ce" stroke-width="22" stroke-linecap="round"/>
+          <path d="m288 67 24 22 26-27c13-13 13-34 0-47l-2-2-24 25-23-22-18 18 22 23-24 25 2 2c13 13 34 13 47 0Z" fill="#e97545" stroke="#15392f" stroke-width="7" stroke-linejoin="round" transform="translate(0 35)"/>
+          <path d="M365 115 166 322" stroke="#f2c66d" stroke-width="18" stroke-linecap="round"/>
+          <path d="m384 96 30-34c4-5 3-13-2-17l-12-10c-5-4-12-3-16 2l-27 35 27 24Z" fill="#fff4dc" stroke="#15392f" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M121 207h290c16 0 29 13 29 29v118c0 17-13 30-29 30H121c-17 0-30-13-30-30V237c0-17 13-30 30-30Z" fill="#e97545" stroke="#15392f" stroke-width="9"/>
+          <path d="M183 208v-26c0-12 10-22 22-22h122c12 0 22 10 22 22v26" fill="none" stroke="#15392f" stroke-width="14" stroke-linecap="round"/>
+          <path d="M92 261h349" stroke="#f49765" stroke-width="8" opacity=".8"/>
+          <rect x="235" y="251" width="65" height="44" rx="9" fill="#f2c66d" stroke="#15392f" stroke-width="8"/>
+          <path d="M258 265h19v16h-19z" fill="#15392f"/>
+          <circle cx="126" cy="357" r="8" fill="#f2c66d"/><circle cx="398" cy="357" r="8" fill="#f2c66d"/>
+        </svg>
+        <div class="art-caption"><div><strong>Ferretería JDR, C.A.</strong><small>Caracas · Miranda, Venezuela</small></div><span class="asterisk" aria-hidden="true">✳</span></div>
+      </div>
+    </section>
+
+    <section class="wrap trust-strip" aria-label="Información destacada">
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <div><strong>4,2 / 5 en Google</strong><span>Basado en más de 1.400 reseñas</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <div><strong>En Caracas</strong><span>Caracas 1073, Miranda</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <div><strong>Abierto todos los días</strong><span>Consulta los horarios abajo</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="especialidades">
+      <div class="section-heading">
+        <div><div class="eyebrow">Encuentra tu solución</div><h2>De lo urgente<br>a lo importante.</h2></div>
+        <p>¿Tienes un arreglo pendiente o una lista para la obra? Pregunta por lo que necesitas y confirma disponibilidad antes de venir.</p>
+      </div>
+      <div class="category-grid">
+        <article class="category-card">
+          <span class="category-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m7 17 9-9m-2.5-2.5a3.7 3.7 0 0 0 5.1 5.1l2-2-3.2-3.2-2 2Zm-6.7 6.7 3.4 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.4 20 2-2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+          <span class="arrow" aria-hidden="true">↗</span><h3>Herramientas</h3><p>Pregunta por herramientas para reparar, instalar y construir.</p>
+        </article>
+        <article class="category-card">
+          <span class="category-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16M7 4v3m5 0v5m5-5v3M7 12v5m5 0v3m5-8v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="arrow" aria-hidden="true">↗</span><h3>Materiales</h3><p>Consulta opciones para mantenimiento y proyectos de obra.</p>
+        </article>
+        <article class="category-card">
+          <span class="category-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3.5s6 6.3 6 11a6 6 0 1 1-12 0c0-4.7 6-11 6-11Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="arrow" aria-hidden="true">↗</span><h3>Plomería</h3><p>Pregunta por suministros y piezas para tus instalaciones.</p>
+        </article>
+        <article class="category-card">
+          <span class="category-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="arrow" aria-hidden="true">↗</span><h3>Cerrajería</h3><p>Consulta por artículos y soluciones de cerrajería.</p>
+        </article>
+      </div>
+      <p class="category-footnote">La disponibilidad de productos puede variar. Llámanos para consultar antes de tu visita.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="callout">
+        <div><div class="eyebrow">¿Buscas algo específico?</div><h2>Evita dar vueltas. Consúltanos.</h2><p>Llámanos para preguntar por existencias y disponibilidad antes de acercarte.</p></div>
+        <a class="button button-light" href="tel:+584142493273">Llamar a la ferretería <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <section class="wrap visit-section" id="ubicacion">
+      <div class="visit-grid">
+        <div class="visit-copy">
+          <div class="eyebrow">Ven a visitarnos</div>
+          <h2>Estamos cerca<br>de tu próximo proyecto.</h2>
+          <p>Encuéntranos en Caracas. Abre el mapa para ver la ubicación y obtener indicaciones desde donde estés.</p>
+          <div class="contact-card">
+            <div class="contact-row">
+              <span class="contact-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <div><div class="contact-label">Dirección</div><p class="contact-value">Caracas 1073, Miranda, Venezuela</p><p class="contact-sub">Plus code: F5HM+RC, Caracas</p></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M7 3.8h3l1.3 4.1-2 1.5a15 15 0 0 0 5.3 5.3l1.5-2 4.1 1.3v3c0 1.1-.9 2-2 2C10 19 5 14 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <div><div class="contact-label">Teléfono</div><p class="contact-value"><a href="tel:+584142493273">+58 414-2493273</a></p><p class="contact-sub">Llámanos para consultar disponibilidad</p></div>
+            </div>
+          </div>
+          <div class="visit-actions">
+            <a class="button button-primary" href="https://maps.app.goo.gl/U5rnXe429r26bQcb6?g_st=aw" target="_blank" rel="noopener noreferrer">Abrir en Google Maps <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <a class="social-link" href="https://www.instagram.com/ferreteriajdr/?hl=es-la" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Ferretería JDR">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg>
+            @ferreteriajdr en Instagram <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <aside class="hours-panel" id="horarios">
+          <div class="hours-head"><h3>Horario de atención</h3><span class="hours-tag">Abierto todos los días</span></div>
+          <ul class="hours-list">
+            <li><span>Lunes a viernes</span><span>8:00 a. m. – 5:00 p. m.</span></li>
+            <li><span>Sábado</span><span>8:00 a. m. – 3:00 p. m.</span></li>
+            <li><span>Domingo</span><span>9:00 a. m. – 2:00 p. m.</span></li>
+          </ul>
+          <p class="hours-note">Horarios según la información publicada en Google Maps. Pueden cambiar en días feriados; te recomendamos llamar antes de visitarnos.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">JDR <span style="font-weight:500;color:#73817a">· Ferretería en Caracas</span></div>
+      <div class="footer-note">Hardware JDR, C.A. · Caracas, Venezuela</div>
+      <div class="footer-links"><a href="#inicio">Inicio</a><a href="tel:+584142493273">Llamar</a><a href="#ubicacion">Ubicación</a></div>
+    </div>
+  </footer>
+</body>
+</html>
